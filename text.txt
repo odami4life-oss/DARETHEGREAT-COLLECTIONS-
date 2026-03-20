@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DARETHEGREAT COLLECTIONS | Men’s Clothing & Accessories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-dark: #050507;
+      --bg-light: #111119;
+      --accent: #f5b400;
+      --accent-soft: #ffe7a3;
+      --text-main: #f5f5f5;
+      --text-muted: #b3b3bd;
+      --card: #191923;
+      --border: #2a2a36;
+      --danger: #e63946;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #1a1a26 0, #050507 55%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5, 5, 7, 0.96), rgba(5, 5, 7, 0.82));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 2px solid rgba(245, 180, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 0, #ffe7a3 0, #f5b400 36%, #050507 100%);
+      box-shadow: 0 0 24px rgba(245, 180, 0, 0.45);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      color: #050507;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f5b400, #ffe7a3);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 180, 0, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: radial-gradient(circle at top, rgba(245, 180, 0, 0.45), rgba(5, 5, 7, 0.96));
+      box-shadow: 0 0 18px rgba(245, 180, 0, 0.35);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-cta span {
+      font-weight: 600;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #28a745;
+      box-shadow: 0 0 14px rgba(40, 167, 69, 0.7);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+      gap: 2.5rem;
+      padding-top: 1.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 180, 0, 0.5);
+      background: rgba(17, 17, 25, 0.7);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-kicker-badge {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #f5b400;
+      box-shadow: 0 0 14px rgba(245, 180, 0, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, #ffe7a3, #f5b400);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      max-width: 32rem;
+      font-size: 0.98rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.75rem;
+    }
+
+    .pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(17, 17, 25, 0.8);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .pill-strong {
+      border-color: rgba(245, 180, 0, 0.5);
+      color: var(--accent-soft);
+      background: radial-gradient(circle at top, rgba(245, 180, 0, 0.4), rgba(17, 17, 25, 0.9));
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-primary {
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f5b400, #ffcf4a);
+      color: #050507;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(245, 180, 0, 0.42);
+    }
+
+    .btn-outline {
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-note strong {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .hero-right {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .hero-card-main {
+      border-radius: 1.3rem;
+      border: 1px solid rgba(245, 180, 0, 0.4);
+      background: radial-gradient(circle at top, rgba(245, 180, 0, 0.24), rgba(17, 17, 25, 0.96));
+      padding: 1rem 1.1rem;
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(5, 5, 7, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-ribbon-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-look {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: linear-gradient(160deg, #111119 0, #050507 54%, #111119 100%);
+      padding: 0.9rem;
+      display: grid;
+      grid-template-columns: 1.8fr 1.3fr;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .hero-look-main {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-look-title {
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-look-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-badge-pill {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hero-stats {
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .hero-figure {
+      border-radius: 0.9rem;
+      background: radial-gradient(circle at top, #343441 0, #111119 50%, #050507 100%);
+      min-height: 150px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 0.35rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-shadow {
+      position: absolute;
+      inset: auto 14%;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.8) 0, transparent 60%);
+      opacity: 0.8;
+    }
+
+    .hero-model {
+      width: 65%;
+      max-width: 170px;
+      border-radius: 999px 999px 20px 20px;
+      background: linear-gradient(180deg, #222230, #111119);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-model-inner {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      color: var(--accent-soft);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-card-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .stat-card {
+      border-radius: 1rem;
+      padding: 0.8rem 0.85rem;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.05), rgba(17, 17, 25, 1));
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.75rem;
+    }
+
+    .stat-label {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-main {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .stat-note {
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+    }
+
+    /* Sections */
+
+    .section {
+      padding: 2rem 0 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 30rem;
+    }
+
+    /* Products */
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      border-radius: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.8rem;
+      display: grid;
+      gap: 0.65rem;
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.6);
+      border-color: rgba(245, 180, 0, 0.6);
+    }
+
+    .product-image {
+      border-radius: 0.8rem;
+      background: radial-gradient(circle at top, #252535, #050507);
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-soft);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-align: center;
+      padding: 0.4rem;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .product-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .product-price {
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .product-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .product-cta {
+      margin-top: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .btn-ghost {
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .pill-stock {
+      font-size: 0.7rem;
+      color: #28a745;
+    }
+
+    /* About */
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+      gap: 1.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .about-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .about-highlight {
+      font-size: 0.95rem;
+      color: var(--accent-soft);
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+    }
+
+    .about-list li::before {
+      content: "•";
+      color: var(--accent);
+      margin-right: 0.4rem;
+    }
+
+    .about-card {
+      border-radius: 1.2rem;
+      background: radial-gradient(circle at top, rgba(245, 180, 0, 0.16), rgba(17, 17, 25, 1));
+      border: 1px solid rgba(245, 180, 0, 0.4);
+      padding: 1rem;
+      font-size: 0.8rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .about-pill {
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(5, 5, 7, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      width: fit-content;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .about-small-card {
+      border-radius: 0.9rem;
+      padding: 0.6rem 0.7rem;
+      background: rgba(5, 5, 7, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+    }
+
+    .about-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .about-value {
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+    }
+
+    /* Contact */
+
+    .contact {
+      margin-top: 0.7rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr);
+      gap: 1.5rem;
+    }
+
+    .contact-details {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .contact-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .contact-row {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+    }
+
+    .contact-highlight {
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+    }
+
+    .contact-form {
+      border-radius: 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      flex: 1 1 150px;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    input,
+    textarea {
+      background: rgba(5, 5, 7, 0.9);
+      border-radius: 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.55rem 0.7rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 42px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: rgba(245, 180, 0, 0.7);
+      box-shadow: 0 0 0 1px rgba(245, 180, 0, 0.3);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: #050507;
+      padding: 1.3rem 1.25rem 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-pill {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Utilities */
+
+    .anchor-offset {
+      position: relative;
+      top: -80px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        max-width: 430px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about,
+      .contact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 1rem;
+      }
+
+      .products-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <a href="#top" class="logo-mark">
+          <div class="logo-circle">DG</div>
+          <div>
+            <div class="logo-text-main">Darethegreat</div>
+            <div class="logo-text-sub">Collections</div>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#new">New in</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="nav-cta">
+          <div class="nav-dot"></div>
+          <span>Order on WhatsApp</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="shell">
+        <!-- Hero -->
+        <section class="hero">
+          <div>
+            <div class="hero-kicker">
+              <div class="hero-kicker-badge"></div>
+              Lagos menswear • Ready to wear
+            </div>
+            <h1 class="hero-title">
+              Street‑sharp <span>menswear</span> for every day greatness.
+            </h1>
+            <p class="hero-sub">
+              DARETHEGREAT COLLECTIONS keeps your wardrobe on point with clean fits, smart casual looks, and standout accessories for men who like their style loud but effortless.
+            </p>
+
+            <div class="hero-pills">
+              <div class="pill pill-strong">Quality first</div>
+              <div class="pill">Smart casual</div>
+              <div class="pill">Native & corporate</div>
+              <div class="pill">Same‑day delivery (Lagos)</div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#new"><button class="btn-primary">Shop featured looks</button></a>
+              <a href="#contact"><button class="btn-outline">Chat to order</button></a>
+              <div class="hero-note">
+                <strong>WhatsApp & Instagram orders</strong> • Pay on delivery in selected Lagos locations
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-card-main">
+              <div class="hero-ribbon">
+                <div class="hero-ribbon-dot"></div>
+                Today’s dare‑ready fit
+              </div>
+              <div class="hero-look">
+                <div class="hero-look-main">
+                  <div class="hero-tag">Curated look</div>
+                  <div class="hero-look-title">Lagos night out set</div>
+                  <div class="hero-look-sub">
+                    Black tee, tailored pants and bold wristwear — the kind of fit that looks good in every picture.
+                  </div>
+                  <div class="hero-badges">
+                    <div class="hero-badge-pill">Premium cotton</div>
+                    <div class="hero-badge-pill">Slim fit</div>
+                    <div class="hero-badge-pill">Accessories ready</div>
+                  </div>
+                </div>
+                <div class="hero-stats">
+                  <div>Styled in Lagos, Nigeria</div>
+                  <div>Ships nationwide</div>
+                  <div>Custom sizing on request</div>
+                </div>
+              </div>
+
+              <div class="hero-figure">
+                <div class="hero-shadow"></div>
+                <div class="hero-model">
+                  <div class="hero-model-inner">
+                    Darethegreat
+                    <br />Collections
+                    <br /><br />Menswear
+                    <br />& Accessories
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-card-mini">
+              <div class="stat-card">
+                <div class="stat-label">Customer trust</div>
+                <div class="stat-main">4.8/5</div>
+                <div class="stat-note">Based on repeat orders & feedback</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Delivery</div>
+                <div class="stat-main">Lagos & NG</div>
+                <div class="stat-note">Doorstep delivery via trusted riders</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Products / New in -->
+        <div id="new" class="anchor-offset"></div>
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">New in</div>
+              <h2 class="section-title">Featured menswear & accessories</h2>
+            </div>
+            <p class="section-sub">
+             These are sample collections. Replace the names and prices with your real products when you are ready.
+            </p>
+          </div>
+
+          <div class="products-grid">
+            <article class="product-card">
+              <div class="product-image">
+                Graphic tees & everyday tops
+              </div>
+              <div class="product-meta">
+                <div>
+                  <div class="product-name">Statement tees</div>
+                  <div class="product-tag">Streetwear • Casual</div>
+                </div>
+                <div class="product-price">From ₦8,000</div>
+              </div>
+              <p class="product-note">
+                Clean, comfortable tees that pair easily with jeans, shorts or cargos — perfect for runs, hangs and chilled weekends.
+              </p>
+              <div class="product-cta">
+                <button class="btn-ghost">Order this style</button>
+                <span class="pill-stock">Available in sizes S–XXL</span>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-image">
+                Native sets, senator & kaftans
+              </div>
+              <div class="product-meta">
+                <div>
+                  <div class="product-name">Native fits</div>
+                  <div class="product-tag">Occasion • Friday</div>
+                </div>
+                <div class="product-price">From ₦25,000</div>
+              </div>
+              <p class="product-note">
+                Tailored native wear for weddings, owambe and special days. Ask for custom colours and sizing to match your vibe.
+              </p>
+              <div class="product-cta">
+                <button class="btn-ghost">Custom measurement</button>
+                <span class="pill-stock">Pre‑order 3–7 days</span>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-image">
+                Watches, bracelets, caps, shades
+              </div>
+              <div class="product-meta">
+                <div>
+                  <div class="product-name">Bold accessories</div>
+                  <div class="product-tag">Final touch</div>
+                </div>
+                <div class="product-price">From ₦5,000</div>
+              </div>
+              <p class="product-note">
+                Elevate any outfit with wristwear, chains, caps and sunglasses that complete your look without breaking the bank.
+              </p>
+              <div class="product-cta">
+                <button class="btn-ghost">Build my combo</button>
+                <span class="pill-stock">Bundle deals available</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- About -->
+        <div id="about" class="anchor-offset"></div>
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">About us</div>
+              <h2 class="section-title">Dare to dress different</h2>
+            </div>
+            <p class="section-sub">
+              DARETHEGREAT COLLECTIONS is a Lagos‑based menswear brand focused on clean fits, good fabrics and details that make people ask where you shop.
+            </p>
+          </div>
+
+          <div class="about">
+            <div class="about-text">
+              <p class="about-highlight">
+                We started DARETHEGREAT COLLECTIONS to make it easy for guys to look put‑together without stressing over what to wear.
+              </p>
+              <p>
+                From simple tees to native sets and standout accessories, every piece is picked or sewn with comfort and confidence in mind.
+                Whether you are dressing for church, a date, the office or a night out, we want you to feel like the best version of yourself.
+              </p>
+              <ul class="about-list">
+                <li>Carefully sourced fabrics and quality finishing.</li>
+                <li>Styles that work in Lagos heat and Lagos traffic.</li>
+                <li>Real‑time support on WhatsApp before you order.</li>
+                <li>Pay on delivery available in selected areas.</li>
+              </ul>
+              <p>
+                Share a photo of the kind of look you want and we will help you recreate it with pieces from DARETHEGREAT COLLECTIONS.
+              </p>
+            </div>
+            <aside class="about-card">
+              <div class="about-pill">What you get</div>
+              <div class="about-grid">
+                <div class="about-small-card">
+                  <div class="about-label">Fit & sizing</div>
+                  <div class="about-value">Guided measurements so your outfits sit right the first time.</div>
+                </div>
+                <div class="about-small-card">
+                  <div class="about-label">Styling help</div>
+                  <div class="about-value">We suggest full outfits, not just single items, so you get a complete look.</div>
+                </div>
+                <div class="about-small-card">
+                  <div class="about-label">Delivery</div>
+                  <div class="about-value">Lagos same‑day on selected items, nationwide via trusted partners.</div>
+                </div>
+                <div class="about-small-card">
+                  <div class="about-label">After‑care</div>
+                  <div class="about-value">We guide you on wash and care so your pieces last longer.</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <div id="contact" class="anchor-offset"></div>
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Contact & orders</div>
+              <h2 class="section-title">Let’s get you styled</h2>
+            </div>
+            <p class="section-sub">
+              Use the form or message us directly on WhatsApp and Instagram. Send your size, location and the style you want, and we will reply with options and prices.
+            </p>
+          </div>
+
+          <div class="contact">
+            <div class="contact-details">
+              <div class="contact-tag">Order details</div>
+
+              <div class="contact-row">
+                <div class="contact-label">WhatsApp</div>
+                <div class="contact-value">+1 (753) 666-1421</div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-label">Instagram</div>
+                <div class="contact-value">@boidami01_</div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Lagos, Nigeria • Delivery nationwide</div>
+              </div>
+
+              <p class="contact-highlight">
+                When you send a message, include: the product (tee, native, accessories), your size, preferred colour, and your delivery address.
+              </p>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('For now, please contact us on WhatsApp or Instagram to place your order.');">
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Full name</label>
+                  <input id="name" type="text" placeholder="Your name" />
+                </div>
+                <div class="field">
+                  <label for="phone">WhatsApp number</label>
+                  <input id="phone" type="tel" placeholder="+234..." />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="style">What are you shopping for?</label>
+                  <input id="style" type="text" placeholder="e.g. native, tees, wristwatch combo" />
+                </div>
+                <div class="field">
+                  <label for="size">Size</label>
+                  <input id="size" type="text" placeholder="e.g. M / 32, or send later" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" placeholder="Tell us the look you want, colours you like, and your location."></textarea>
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn-primary">Send request</button>
+                <p class="form-note">
+                  This demo form does not send messages yet. Use WhatsApp/Instagram details on this page to place your real orders.
+                </p>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> DARETHEGREAT COLLECTIONS. All rights reserved.</div>
+        <div class="footer-links">
+          <span class="footer-pill">Menswear</span>
+          <span class="footer-pill">Accessories</span>
+          <span class="footer-pill">Lagos • Nigeria</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
